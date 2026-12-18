@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --text-navy: #0f172a;
+  --text-muted: #475569;
+  --accent-teal: #0d9488;
+  --accent-teal-hover: #0f766e;
+  --accent-emerald: #10b981;
+  --border-subtle: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-navy);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
