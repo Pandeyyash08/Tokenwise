@@ -1,5 +1,7 @@
 # TokenWise — LLM Cost Optimizer
 
+**Live Demo:** [https://tokenwise-virid.vercel.app/](https://tokenwise-virid.vercel.app/)
+
 **TokenWise** is a free, no-login web application designed for engineering leads, founders, and developers who want to understand and reduce their LLM API spending. Users can describe their AI workloads in plain English (or enter them manually), run a **deterministic sequential cost calculation engine** across six major LLM providers, and generate a clean, shareable public report with a dynamic Open Graph savings card.
 
 ---
