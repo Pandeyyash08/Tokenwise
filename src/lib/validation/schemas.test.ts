@@ -46,7 +46,51 @@ describe('Zod validation schemas', () => {
     expect(parsed.success).toBe(false);
   });
 
-  it('3. validates lead capture email format', () => {
+  it('3. rejects model IDs that are not in the supported catalog', () => {
+    const parsed = aiIntakeResponseSchema.safeParse({
+      workloads: [
+        {
+          id: 'w1',
+          label: 'Customer support bot',
+          provider: 'openai',
+          modelId: 'made-up-model',
+          monthlyRequests: 40000,
+          avgInputTokens: 1200,
+          avgOutputTokens: 350,
+          taskType: 'chat',
+          qualityRequirement: 'good_enough',
+          repeatedPrefixPct: 60,
+          batchablePct: 0,
+        },
+      ],
+    });
+
+    expect(parsed.success).toBe(false);
+  });
+
+  it('4. rejects a model selected under the wrong provider', () => {
+    const parsed = aiIntakeResponseSchema.safeParse({
+      workloads: [
+        {
+          id: 'w1',
+          label: 'Customer support bot',
+          provider: 'anthropic',
+          modelId: 'openai-gpt-4.1',
+          monthlyRequests: 40000,
+          avgInputTokens: 1200,
+          avgOutputTokens: 350,
+          taskType: 'chat',
+          qualityRequirement: 'good_enough',
+          repeatedPrefixPct: 60,
+          batchablePct: 0,
+        },
+      ],
+    });
+
+    expect(parsed.success).toBe(false);
+  });
+
+  it('5. validates lead capture email format', () => {
     expect(
       leadCaptureSchema.safeParse({
         reportId: 'tw_12345',

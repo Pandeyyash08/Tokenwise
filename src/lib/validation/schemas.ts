@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { getModelById } from '@/lib/pricing/models';
 
 export const providerIdSchema = z.enum([
   'openai',
@@ -24,20 +25,41 @@ export const qualityRequirementSchema = z.enum([
   'cheapest',
 ]);
 
-export const workloadLineSchema = z.object({
-  id: z.string().min(1),
-  label: z.string().min(1).max(120),
-  provider: providerIdSchema,
-  modelId: z.string().min(1),
-  monthlyRequests: z.number().int().min(1).max(1_000_000_000),
-  avgInputTokens: z.number().int().min(1).max(2_000_000),
-  avgOutputTokens: z.number().int().min(1).max(200_000),
-  taskType: taskTypeSchema,
-  qualityRequirement: qualityRequirementSchema,
-  repeatedPrefixPct: z.number().min(0).max(100),
-  batchablePct: z.number().min(0).max(100),
-  inferredFields: z.array(z.string()).optional(),
-});
+export const workloadLineSchema = z
+  .object({
+    id: z.string().min(1),
+    label: z.string().min(1).max(120),
+    provider: providerIdSchema,
+    modelId: z.string().min(1),
+    monthlyRequests: z.number().int().min(1).max(1_000_000_000),
+    avgInputTokens: z.number().int().min(1).max(2_000_000),
+    avgOutputTokens: z.number().int().min(1).max(200_000),
+    taskType: taskTypeSchema,
+    qualityRequirement: qualityRequirementSchema,
+    repeatedPrefixPct: z.number().min(0).max(100),
+    batchablePct: z.number().min(0).max(100),
+    inferredFields: z.array(z.string()).optional(),
+  })
+  .superRefine((workload, ctx) => {
+    const model = getModelById(workload.modelId);
+
+    if (!model) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['modelId'],
+        message: 'Choose a supported model.',
+      });
+      return;
+    }
+
+    if (model.provider !== workload.provider) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['provider'],
+        message: 'The selected model does not belong to this provider.',
+      });
+    }
+  });
 
 export const aiIntakeRequestSchema = z.object({
   description: z.string().trim().min(10, 'Please describe your workload in at least 10 characters.').max(2000),
