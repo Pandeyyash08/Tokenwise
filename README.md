@@ -10,7 +10,8 @@ Users can describe workloads in plain English or enter them manually, compare si
 
 ## Key Features
 
-- Optional plain-English workload extraction with Gemini
+- Optional plain-English workload extraction with Gemini, protected by per-IP rate limiting and a daily spend cap
+- Manual workload entry remains available when AI intake is unavailable or the daily budget is reached
 - Manual workload analysis with provider-filtered model selection
 - Sequential, no-double-counting savings calculations
 - Model downgrade, prompt caching, batching, routing, and committed-capacity scenarios
@@ -37,6 +38,8 @@ Users can describe workloads in plain English or enter them manually, compare si
 ## Architecture and Data Flow
 
 AI is used only for optional plain-English workload extraction. Gemini output is validated by Zod and reviewed in the interface. Cost calculations remain deterministic and run in TypeScript.
+
+The AI intake endpoint limits each IP to 10 requests per minute and applies a daily Gemini spend cap (default: $5, configurable with `GEMINI_DAILY_CAP_USD`). If the budget is reached or AI intake is unavailable, users can continue with manual workload entry. These rate and spend guards are in-memory and intended for a single-instance MVP; use shared storage such as Supabase or Redis when deploying across multiple instances.
 
 The analyzer stores drafts in browser `localStorage`. Report creation validates workloads and recalculates totals on the server before saving sanitized report data to Supabase.
 
