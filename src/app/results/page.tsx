@@ -10,6 +10,7 @@ import { KpiCards } from '@/components/dashboard/KpiCards';
 import { SavingsWaterfallChart } from '@/components/charts/SavingsWaterfallChart';
 import { SavingsCta } from '@/components/dashboard/SavingsCta';
 import { WorkloadBreakdown } from '@/components/dashboard/WorkloadBreakdown';
+import { ReferenceScenarios } from '@/components/dashboard/ReferenceScenarios';
 import { LeadCaptureModal } from '@/components/dashboard/LeadCaptureModal';
 import { useWorkloads } from '@/hooks/useWorkloads';
 import { calculatePortfolio } from '@/lib/calculations/costEngine';
@@ -74,6 +75,7 @@ export default function ResultsPage() {
             <WorkloadBreakdown results={portfolio.workloads} />
           </>
         )}
+        {hydrated && <ReferenceScenarios />}
       </main>
       <Footer />
 
