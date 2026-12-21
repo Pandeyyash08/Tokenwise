@@ -45,6 +45,8 @@ The analyzer stores drafts in browser `localStorage`. Report creation validates 
 
 See [Architecture](./ARCHITECTURE.md), [Prompt documentation](./PROMPTS.md), and [Tests](./TESTS.md) for implementation details.
 
+Additional project notes: [Build Log](./BUILD_LOG.md), [Developer Log](./DEVLOG.md), [Retrospective](./RETRO.md), [Pricing Sources](./PRICING_SOURCES.md), [Model Tiers](./MODEL_TIERS.md), [GTM Plan](./GTM.md), [Unit Economics](./UNIT_ECONOMICS.md), [Customer Conversations](./CUSTOMER_CONVERSATIONS.md), [Landing Copy](./LANDING_COPY.md), and [Metrics](./METRICS.md).
+
 ## Quick Start
 
 Requirements: Node.js 20+ and npm.
