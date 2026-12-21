@@ -6,23 +6,23 @@ import { ChevronDown } from 'lucide-react';
 const faqs = [
   {
     q: 'Is my data stored?',
-    a: 'Your draft workload stays in your browser’s localStorage until you choose to save a report. Saved reports store only workload configurations and calculated costs on a public link. If you submit your email or company name, that information is stored privately and never shown on the public report URL.',
+    a: 'Draft workloads stay in your browser. If you save a report, its workload details and estimate are available on a public link. Contact details submitted with a report are stored separately and are not displayed on that report.',
   },
   {
     q: 'How accurate is this?',
-    a: 'All financial math runs deterministically in TypeScript using our centralized model pricing catalog — no LLM ever calculates dollars. Token counts you provide are estimates, and the committed-capacity lever uses a clearly labelled 20% illustrative discount. For exact billing, always validate against a sample of your real production traffic.',
+    a: 'The calculator uses your request and token counts with rates in the model catalog; an LLM does not calculate costs. Catalog rates and some discounts are illustrative, and your inputs are estimates. Check current provider pricing and test any model changes with your own workloads.',
   },
   {
     q: 'Which LLM providers are supported?',
-    a: 'TokenWise supports flagship, mid-tier, and small models across six providers: OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq-hosted Llama models.',
+    a: 'The catalog includes models from OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and Groq-hosted Llama. Model availability and prices can change.',
   },
   {
     q: 'Do I have to use the AI plain-English intake?',
-    a: 'No. The AI intake only helps translate plain-English descriptions into structured workload rows for you to review and confirm. If it fails or you prefer manual control, the form works completely on its own.',
+    a: 'No. AI intake can draft workload rows from a description, but you can enter and edit every value manually.',
   },
   {
-    q: 'What happens if my setup is already cost-efficient?',
-    a: 'We never invent savings. If your projected savings are under $50/month, TokenWise tells you plainly that your current setup is already efficient and lets you opt in to price-drop notifications.',
+    q: 'Are the savings guaranteed?',
+    a: 'No. They are estimates based on the inputs and catalog assumptions, not a promise of savings on your bill. Confirm current rates, eligibility, and quality before changing production workloads.',
   },
 ];
 
@@ -51,7 +51,7 @@ export function Faq() {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full flex items-center justify-between px-5 py-4 text-left font-medium text-slate-900 hover:bg-slate-50 transition-colors cursor-pointer"
+                  className="w-full flex items-center justify-between px-5 py-4 text-left font-medium text-slate-900 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600 transition-colors cursor-pointer"
                 >
                   <span>{item.q}</span>
                   <ChevronDown

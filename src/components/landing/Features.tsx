@@ -10,30 +10,30 @@ import { Card } from '@/components/ui/Card';
 const levers = [
   {
     step: '01',
-    title: 'Model Downgrade',
+    title: 'Choose a lower-cost model',
     description:
-      'Matches each task to the cheapest model whose documented quality tier meets your requirement — no paying frontier prices for ticket tagging.',
+      'Compare catalog models that fit the quality setting you choose. Tier labels are estimates, so test alternatives on your own tasks.',
     icon: ArrowDownRight,
   },
   {
     step: '02',
     title: 'Prompt Caching',
     description:
-      'Calculates savings on your repeated system prompt or shared context using each provider’s actual cache-read pricing, only on the selected model.',
+      'Estimate the effect of reusing part of your input. Cache rates and eligibility depend on the provider and need checking.',
     icon: Database,
   },
   {
     step: '03',
     title: 'Batch Pricing',
     description:
-      'Applies official batch API discounts solely to the share of traffic that can tolerate up to a 24-hour turnaround window.',
+      'Estimate the effect of batching requests that can wait for an asynchronous result. Check each provider’s current terms.',
     icon: Clock,
   },
   {
     step: '04',
     title: 'Smart Routing',
     description:
-      'Estimates savings when a documented share of simpler requests is routed to a smaller model while harder prompts stay on the primary model.',
+      'Model an assumed share of simpler requests going to a smaller model. The split is an estimate, not a measured routing policy.',
     icon: GitBranch,
   },
   {
@@ -68,7 +68,7 @@ export function Features() {
             return (
               <Card
                 key={lever.step}
-                className="p-6 hover:border-teal-300 hover:shadow-md transition-all"
+                className="p-6 hover:border-teal-300 hover:shadow-sm"
               >
                 <div className="flex items-center justify-between mb-4">
                   <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700 border border-teal-100">
@@ -85,15 +85,15 @@ export function Features() {
           })}
 
           {/* Pricing transparency card anchored to #pricing */}
-          <Card className="p-6 bg-slate-900 text-white border-slate-800" >
+          <Card className="p-6 bg-slate-900 text-white border-slate-800">
             <div id="pricing" className="scroll-mt-24">
               <span className="inline-block rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-medium px-2.5 py-0.5 mb-4">
-                Free Forever Tool
+                Free to use · No account
               </span>
               <h3 className="text-lg font-semibold">Pricing Transparency</h3>
               <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                TokenWise is free with no account required. All model token prices are stored in a
-                centralized catalog with official provider source URLs and verification dates.
+                Model rates live in one catalog with links to provider pricing pages. Catalog
+                values are currently illustrative; check current rates before making a decision.
               </p>
               <p className="mt-3 text-xs text-slate-400">
                 Committed-capacity discounts assume a flat 20% illustrative reduction off remaining

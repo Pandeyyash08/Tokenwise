@@ -3,11 +3,10 @@ import { ArrowRight, PlayCircle } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 
-const illustrativeStats = [
-  { value: '6', label: 'LLM providers compared' },
-  { value: '5', label: 'Sequential savings levers' },
-  { value: '~40–70%', label: 'Illustrative savings range*' },
-  { value: '0', label: 'LLMs used in cost math' },
+const productFacts = [
+  { value: '6', label: 'providers in the catalog' },
+  { value: '5', label: 'optimization scenarios' },
+  { value: '0', label: 'LLM calls for cost math' },
 ];
 
 export function Hero() {
@@ -19,13 +18,13 @@ export function Hero() {
         </Badge>
 
         <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-slate-900 leading-tight">
-          Stop Overpaying for AI APIs.
+          Get a clearer view of your LLM costs.
         </h1>
 
         <p className="mt-6 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          Describe your LLM workloads in plain English or enter them directly. TokenWise compares
-          models, caching, batching, routing, and committed capacity to show your real monthly
-          savings without double-counting.
+          Enter your workloads or describe them in plain English. Compare estimated costs across
+          models and common optimization options. The math is deterministic; the assumptions are
+          yours to review.
         </p>
 
         <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -43,22 +42,19 @@ export function Hero() {
           </a>
         </div>
 
-        {/* Clearly labelled illustrative metrics strip */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-          {illustrativeStats.map((stat) => (
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-4xl mx-auto">
+          {productFacts.map((stat) => (
             <div
               key={stat.label}
               className="bg-white rounded-xl border border-slate-200/80 p-4 shadow-sm"
             >
-              <div className="text-2xl sm:text-3xl font-bold text-slate-900">{stat.value}</div>
+              <div className="text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums">
+                {stat.value}
+              </div>
               <div className="text-xs sm:text-sm text-slate-500 mt-1">{stat.label}</div>
             </div>
           ))}
         </div>
-        <p className="mt-3 text-xs text-slate-400">
-          *Illustrative example range for teams shifting simple tasks off frontier models; actual
-          savings depend on your specific workloads and volumes.
-        </p>
       </div>
     </section>
   );

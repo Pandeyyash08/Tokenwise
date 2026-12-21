@@ -50,7 +50,7 @@ export function WorkloadRow({
 
   const labelClass = 'block text-xs font-medium text-slate-700 mb-1';
   const inputClass =
-    'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20';
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30';
 
   return (
     <Card className="p-5 sm:p-6">
@@ -65,7 +65,7 @@ export function WorkloadRow({
             onChange={(e) => onUpdate(workload.id, { label: e.target.value })}
             placeholder="Workload name (e.g. Support bot)"
             aria-label={`Workload ${index + 1} name`}
-            className="font-semibold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-teal-500 focus:outline-none px-1 py-0.5 text-sm sm:text-base w-full max-w-xs"
+            className="font-semibold text-slate-900 bg-transparent border-b border-transparent hover:border-slate-300 focus-visible:border-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30 px-1 py-0.5 text-sm sm:text-base w-full max-w-xs"
           />
           {workload.inferredFields && workload.inferredFields.length > 0 && (
             <Badge variant="amber">AI-inferred — review</Badge>
@@ -77,7 +77,7 @@ export function WorkloadRow({
             type="button"
             onClick={() => onRemove(workload.id)}
             aria-label={`Remove workload ${index + 1}`}
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1 rounded px-1 py-1 text-xs font-medium text-slate-600 hover:text-rose-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40 transition-colors cursor-pointer"
           >
             <Trash2 className="h-3.5 w-3.5" />
             Remove
@@ -178,7 +178,7 @@ export function WorkloadRow({
             onChange={(e) =>
               onUpdate(workload.id, { monthlyRequests: Math.max(0, Number(e.target.value)) })
             }
-            className={inputClass}
+            className={`${inputClass} tabular-nums`}
           />
         </div>
 
@@ -196,7 +196,7 @@ export function WorkloadRow({
             onChange={(e) =>
               onUpdate(workload.id, { avgInputTokens: Math.max(0, Number(e.target.value)) })
             }
-            className={inputClass}
+            className={`${inputClass} tabular-nums`}
           />
         </div>
 
@@ -214,14 +214,14 @@ export function WorkloadRow({
             onChange={(e) =>
               onUpdate(workload.id, { avgOutputTokens: Math.max(0, Number(e.target.value)) })
             }
-            className={inputClass}
+            className={`${inputClass} tabular-nums`}
           />
         </div>
 
         {/* Repeated Prefix % */}
-        <div>
+        <div className="flex flex-col">
           <label className={labelClass} htmlFor={`prefix-${workload.id}`}>
-            Repeated prefix % ({workload.repeatedPrefixPct}%)
+            Repeated prefix % (<span className="tabular-nums">{workload.repeatedPrefixPct}%</span>)
           </label>
           <input
             id={`prefix-${workload.id}`}
@@ -232,16 +232,25 @@ export function WorkloadRow({
             onChange={(e) =>
               onUpdate(workload.id, { repeatedPrefixPct: Number(e.target.value) })
             }
-            className="w-full accent-teal-600 mt-2"
+            className="w-full accent-teal-700 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/40"
           />
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            How much of each input repeats, like a shared system prompt. Set 0 if unsure.
+          </p>
         </div>
       </div>
 
       {/* Batchable % */}
-      <div className="mt-4 pt-3 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center gap-3">
-        <label className="text-xs font-medium text-slate-700 whitespace-nowrap" htmlFor={`batch-${workload.id}`}>
-          Can wait up to 24h (batchable): <span className="text-teal-700 font-semibold">{workload.batchablePct}%</span>
-        </label>
+      <div className="mt-4 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(12rem,1fr)] items-center gap-2 sm:gap-5">
+        <div>
+          <label className="block text-xs font-medium text-slate-700" htmlFor={`batch-${workload.id}`}>
+            Can wait up to 24h (batchable):{' '}
+            <span className="text-teal-800 font-semibold tabular-nums">{workload.batchablePct}%</span>
+          </label>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            Include only requests that can wait for an asynchronous result.
+          </p>
+        </div>
         <input
           id={`batch-${workload.id}`}
           type="range"
@@ -251,7 +260,7 @@ export function WorkloadRow({
           onChange={(e) =>
             onUpdate(workload.id, { batchablePct: Number(e.target.value) })
           }
-          className="w-full sm:max-w-xs accent-teal-600"
+          className="w-full accent-teal-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/40"
         />
       </div>
     </Card>

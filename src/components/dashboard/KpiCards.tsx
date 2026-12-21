@@ -68,13 +68,13 @@ export function KpiCards({ portfolio }: KpiCardsProps) {
               </span>
             </div>
             <div
-              className={`text-2xl sm:text-3xl font-bold tracking-tight ${
+              className={`text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${
                 item.highlight ? 'text-teal-900' : 'text-slate-900'
               }`}
             >
               {item.value}
             </div>
-            <p className="text-xs text-slate-500 mt-1">{item.sub}</p>
+            <p className="text-xs text-slate-600 mt-1 tabular-nums">{item.sub}</p>
           </Card>
         );
       })}

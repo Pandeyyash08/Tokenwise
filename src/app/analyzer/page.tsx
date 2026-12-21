@@ -25,11 +25,11 @@ export default function AnalyzerPage() {
             Workload Analyzer
           </p>
           <h1 className="mt-1 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-            Enter your current LLM usage
+            Add your LLM workloads
           </h1>
           <p className="mt-2 text-slate-600 max-w-2xl">
-            Paste a plain-English description below to auto-fill, or enter one row per workload
-            manually. Your draft saves automatically in your browser.
+            Add an example, describe your setup, or enter each workload yourself. Your draft stays
+            in this browser.
           </p>
         </div>
 
@@ -45,6 +45,7 @@ export default function AnalyzerPage() {
             onAdd={addWorkload}
             onRemove={removeWorkload}
             onUpdate={updateWorkload}
+            onLoadPreset={replaceAllWorkloads}
           />
         )}
       </main>

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { X, Loader2, CheckCircle2, AlertCircle, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { CopyReportLinkButton } from '@/components/dashboard/CopyReportLinkButton';
 import type { WorkloadLine } from '@/types';
 
 interface LeadCaptureModalProps {
@@ -23,7 +24,7 @@ export function LeadCaptureModal({
   const [companyName, setCompanyName] = useState('');
   const [jobRole, setJobRole] = useState('');
   const [spendBand, setSpendBand] = useState('2k_10k');
-  const [wantPriceAlerts, setWantPriceAlerts] = useState(monthlySavings < 50);
+  const [wantPriceAlerts, setWantPriceAlerts] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -77,7 +78,7 @@ export function LeadCaptureModal({
   };
 
   const inputClass =
-    'w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20';
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus-visible:border-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30';
 
   return (
     <div
@@ -91,7 +92,7 @@ export function LeadCaptureModal({
           type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute right-4 top-4 p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+          className="absolute right-4 top-4 p-1 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/50 cursor-pointer"
         >
           <X className="h-5 w-5" />
         </button>
@@ -100,16 +101,17 @@ export function LeadCaptureModal({
           <div className="space-y-4">
             <div className="flex items-center gap-2 text-emerald-700 font-semibold">
               <CheckCircle2 className="h-5 w-5" />
-              Report saved!
+              Report saved
             </div>
             <p className="text-sm text-slate-600">
               {emailSent
                 ? 'We emailed the report link to your inbox.'
-                : 'Your report is saved! (Email sending skipped because RESEND_API_KEY is not configured yet.)'}
+                : 'Email delivery is unavailable right now. You can still open or copy the report link.'}
             </p>
-            <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs break-all text-slate-700">
+            <div className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs break-all text-slate-700 font-mono">
               {reportUrl}
             </div>
+            <CopyReportLinkButton url={reportUrl} className="w-full" />
             <div className="flex gap-2">
               <Link href={reportUrl} className="flex-1">
                 <Button className="w-full">
@@ -125,11 +127,10 @@ export function LeadCaptureModal({
         ) : (
           <>
             <h2 id="save-modal-title" className="text-xl font-bold text-slate-900">
-              {monthlySavings < 50 ? 'Get price-drop alerts' : 'Save & email your report'}
+              {monthlySavings < 50 ? 'Save this estimate' : 'Save and email this estimate'}
             </h2>
             <p className="mt-1 text-sm text-slate-600">
-              Your email and company name stay private and are never shown on the public report
-              link.
+              Your contact details are stored separately and do not appear on the public report.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
@@ -144,7 +145,7 @@ export function LeadCaptureModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className={inputClass}
+                  className={`${inputClass} focus-visible:ring-2 focus-visible:ring-teal-600/30`}
                 />
               </div>
 
@@ -159,7 +160,7 @@ export function LeadCaptureModal({
                     value={companyName}
                     onChange={(e) => setCompanyName(e.target.value)}
                     placeholder="Acme Inc."
-                    className={inputClass}
+                    className={`${inputClass} focus-visible:ring-2 focus-visible:ring-teal-600/30`}
                   />
                 </div>
                 <div>
@@ -172,7 +173,7 @@ export function LeadCaptureModal({
                     value={jobRole}
                     onChange={(e) => setJobRole(e.target.value)}
                     placeholder="CTO / Eng Lead"
-                    className={inputClass}
+                    className={`${inputClass} focus-visible:ring-2 focus-visible:ring-teal-600/30`}
                   />
                 </div>
               </div>
@@ -185,7 +186,7 @@ export function LeadCaptureModal({
                   id="lead-spend"
                   value={spendBand}
                   onChange={(e) => setSpendBand(e.target.value)}
-                  className={inputClass}
+                  className={`${inputClass} focus-visible:ring-2 focus-visible:ring-teal-600/30 tabular-nums`}
                 >
                   <option value="under_500">Under $500 / mo</option>
                   <option value="500_2k">$500 – $2,000 / mo</option>
@@ -195,14 +196,14 @@ export function LeadCaptureModal({
                 </select>
               </div>
 
-              <label className="flex items-center gap-2 text-xs text-slate-600 cursor-pointer pt-1">
+              <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer pt-1">
                 <input
                   type="checkbox"
                   checked={wantPriceAlerts}
                   onChange={(e) => setWantPriceAlerts(e.target.checked)}
-                  className="accent-teal-600 rounded"
+                  className="accent-teal-700 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/40"
                 />
-                Notify me when providers drop prices for my stack
+                I’m interested in price updates for this model mix
               </label>
 
               {error && (
@@ -222,7 +223,7 @@ export function LeadCaptureModal({
                     Saving report…
                   </>
                 ) : (
-                  'Save Report & Send Link'
+                  'Save report'
                 )}
               </Button>
             </form>

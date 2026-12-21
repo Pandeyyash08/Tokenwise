@@ -1,5 +1,7 @@
 import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import type { WorkloadResult } from '@/types';
 
@@ -12,9 +14,23 @@ function money(n: number): string {
 }
 
 export function WorkloadBreakdown({ results }: WorkloadBreakdownProps) {
+  if (results.length === 0) {
+    return (
+      <Card className="border-dashed p-8 text-center">
+        <h2 className="text-lg font-semibold text-slate-900">No workload details to show</h2>
+        <p className="mt-2 text-sm text-slate-600">
+          Add at least one workload to get a cost estimate.
+        </p>
+        <Link href="/analyzer" className="mt-4 inline-flex">
+          <Button variant="secondary">Go to the analyzer</Button>
+        </Link>
+      </Card>
+    );
+  }
+
   return (
     <div className="space-y-5">
-      <h2 className="text-xl font-bold text-slate-900">Per-Workload Breakdown &amp; Alternatives</h2>
+      <h2 className="text-xl font-bold text-slate-900">Estimate by workload</h2>
 
       {results.map((r) => (
         <Card key={r.workload.id} className="p-5 sm:p-6">
@@ -25,7 +41,7 @@ export function WorkloadBreakdown({ results }: WorkloadBreakdownProps) {
                 <h3 className="text-lg font-semibold text-slate-900">{r.workload.label}</h3>
                 <Badge variant="slate">{r.workload.taskType}</Badge>
                 <Badge variant="teal">
-                  {r.workload.monthlyRequests.toLocaleString()} req/mo
+                  <span className="tabular-nums">{r.workload.monthlyRequests.toLocaleString()}</span> req/mo
                 </Badge>
               </div>
               <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-slate-600">
@@ -35,11 +51,11 @@ export function WorkloadBreakdown({ results }: WorkloadBreakdownProps) {
               </div>
             </div>
 
-            <div className="sm:text-right">
-              <div className="text-xs text-slate-500">
+            <div className="sm:text-right tabular-nums">
+              <div className="text-xs text-slate-600">
                 {money(r.currentMonthlyCost)} → {money(r.optimizedMonthlyCost)}/mo
               </div>
-              <div className="text-xl font-bold text-emerald-700">
+              <div className="text-xl font-bold text-emerald-800">
                 Save {money(r.monthlySavings)}/mo ({r.savingsPercentage.toFixed(1)}%)
               </div>
             </div>
@@ -49,7 +65,7 @@ export function WorkloadBreakdown({ results }: WorkloadBreakdownProps) {
           <p className="mt-4 text-sm text-slate-700 leading-relaxed">{r.explanation}</p>
 
           {/* Individual lever pills */}
-          <div className="mt-4 flex flex-wrap gap-2 text-xs">
+          <div className="mt-4 flex flex-wrap gap-2 text-xs tabular-nums">
             <Badge variant="slate">Downgrade: {money(r.levers.downgrade)}</Badge>
             <Badge variant="slate">Caching: {money(r.levers.caching)}</Badge>
             <Badge variant="slate">Batch: {money(r.levers.batch)}</Badge>
@@ -63,7 +79,7 @@ export function WorkloadBreakdown({ results }: WorkloadBreakdownProps) {
           {/* Top 3 model alternatives table */}
           <div className="mt-5 overflow-x-auto">
             <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">
-              Top 3 Eligible Model Options (Base List Pricing)
+              Lower-cost model options (base catalog rates)
             </p>
             <table className="w-full text-sm text-left border-collapse">
               <thead>
@@ -82,10 +98,10 @@ export function WorkloadBreakdown({ results }: WorkloadBreakdownProps) {
                       {alt.model.name}
                     </td>
                     <td className="py-2.5 pr-4 capitalize text-slate-600">{alt.model.tier}</td>
-                    <td className="py-2.5 pr-4 text-slate-600 whitespace-nowrap">
+                    <td className="py-2.5 pr-4 text-slate-700 whitespace-nowrap tabular-nums">
                       ${alt.model.inputPerMillion} / ${alt.model.outputPerMillion}
                     </td>
-                    <td className="py-2.5 pr-4 font-medium text-slate-900 whitespace-nowrap">
+                    <td className="py-2.5 pr-4 font-medium text-slate-900 whitespace-nowrap tabular-nums">
                       {money(alt.estimatedMonthlyCost)}/mo
                     </td>
                     <td className="py-2.5 text-xs text-slate-500">{alt.tradeOff}</td>

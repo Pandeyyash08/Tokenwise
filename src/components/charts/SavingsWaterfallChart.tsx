@@ -30,11 +30,11 @@ export function SavingsWaterfallChart({ levers }: SavingsWaterfallChartProps) {
     <Card className="p-5 sm:p-6">
       <div className="mb-4">
         <h2 className="text-lg font-semibold text-slate-900">
-          Monthly Savings by Optimization Lever
+          Estimated monthly savings by lever
         </h2>
         <p className="text-sm text-slate-500 mt-0.5">
-          Applied sequentially to prevent double-counting. Committed capacity assumes a flat 20%
-          discount on remaining eligible spend.
+          Applied in sequence to avoid counting the same spend twice. The committed-capacity lever
+          assumes a flat 20% discount on the remaining eligible spend.
         </p>
       </div>
 
@@ -44,12 +44,12 @@ export function SavingsWaterfallChart({ levers }: SavingsWaterfallChartProps) {
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
             <XAxis
               dataKey="name"
-              tick={{ fill: '#475569', fontSize: 12 }}
+              tick={{ fill: '#475569', fontSize: 12, fontVariant: 'tabular-nums' }}
               axisLine={{ stroke: '#cbd5e1' }}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: '#475569', fontSize: 12 }}
+              tick={{ fill: '#475569', fontSize: 12, fontVariant: 'tabular-nums' }}
               axisLine={false}
               tickLine={false}
               tickFormatter={(v) => `$${v}`}
@@ -67,6 +67,7 @@ export function SavingsWaterfallChart({ levers }: SavingsWaterfallChartProps) {
                 borderRadius: '10px',
                 border: '1px solid #e2e8f0',
                 fontSize: '13px',
+                fontVariantNumeric: 'tabular-nums',
               }}
             />
             <Bar dataKey="value" radius={[8, 8, 0, 0]} maxBarSize={64}>

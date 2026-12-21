@@ -3,23 +3,23 @@ import { MessageSquareText, Calculator, Share2 } from 'lucide-react';
 const steps = [
   {
     number: '1',
-    title: 'Describe or enter your workloads',
+    title: 'Add your workloads',
     description:
-      'Use plain English to draft your setup with AI — then review and confirm every inferred number — or fill in the structured form directly.',
+      'Enter the details yourself or use optional AI to draft the rows. Review any inferred values before you continue.',
     icon: MessageSquareText,
   },
   {
     number: '2',
-    title: 'Run the deterministic cost engine',
+    title: 'Compare cost estimates',
     description:
-      'Our pure TypeScript engine calculates baseline spend, cheaper eligible models, caching, batching, routing, and committed capacity in seconds.',
+      'The calculator uses your request and token counts with the model catalog. AI does not calculate the costs.',
     icon: Calculator,
   },
   {
     number: '3',
-    title: 'Save and share your report',
+    title: 'Save a report',
     description:
-      'Get a clean public URL with an Open Graph savings card to share with your team. Emails and company names stay private.',
+      'Create a public report link to share with your team. Contact details are stored separately and do not appear on the report.',
     icon: Share2,
   },
 ];
@@ -33,7 +33,7 @@ export function HowItWorks() {
             How It Works
           </p>
           <h2 className="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-            From rough estimate to audit-ready plan
+            From workload details to a cost estimate
           </h2>
         </div>
 
@@ -43,7 +43,7 @@ export function HowItWorks() {
             return (
               <div key={step.number} className="relative flex flex-col items-start">
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-600 text-white font-semibold text-sm shadow-sm">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-700 text-white font-semibold text-sm shadow-sm tabular-nums">
                     {step.number}
                   </span>
                   <Icon className="h-5 w-5 text-slate-400" />

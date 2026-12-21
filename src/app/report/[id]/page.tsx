@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { KpiCards } from '@/components/dashboard/KpiCards';
 import { SavingsWaterfallChart } from '@/components/charts/SavingsWaterfallChart';
 import { WorkloadBreakdown } from '@/components/dashboard/WorkloadBreakdown';
+import { CopyReportLinkButton } from '@/components/dashboard/CopyReportLinkButton';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import type { PortfolioResult } from '@/types';
 
@@ -66,8 +67,8 @@ export async function generateMetadata({
   });
   const pct = Number(report.savings_percentage).toFixed(1);
 
-  const title = `Save $${monthly}/mo (${pct}%) on LLM APIs — TokenWise Report`;
-  const description = `Deterministic LLM cost optimization report showing $${annual}/year in potential savings across model selection, caching, batching, routing, and committed capacity.`;
+  const title = `Estimated LLM API savings: $${monthly}/mo (${pct}%) — TokenWise`;
+  const description = `An estimated $${annual}/year in potential savings based on saved workload inputs and the TokenWise model catalog.`;
 
   return {
     title,
@@ -112,35 +113,42 @@ export default async function PublicReportPage({
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-xs font-medium text-emerald-800 mb-3">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Public Shareable Report · No personal info included
+              Public report · Contact details are not shown
             </div>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-              LLM Cost Optimization Report
+              LLM cost estimate
             </h1>
             <p className="mt-1 text-sm text-slate-500">
-              Report ID: <span className="font-mono text-slate-700">{report.id}</span> · Generated{' '}
+              Report ID: <span className="font-mono text-slate-700">{report.id}</span> · Created{' '}
               {createdDate}
             </p>
           </div>
 
-          <Link href="/analyzer">
-            <Button size="lg">
-              Analyze Your Own Stack
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </Link>
+          <div className="flex flex-col sm:flex-row gap-2">
+            <CopyReportLinkButton />
+            <Link href="/analyzer">
+              <Button size="lg" className="w-full">
+                Try your own workloads
+                <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+
+        <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-relaxed text-slate-700">
+          <span className="font-semibold text-slate-900">About this estimate:</span> It uses the
+          saved workload inputs and model catalog. AI does not calculate the costs. Some catalog
+          rates and discounts are illustrative; confirm current provider pricing before acting.
         </div>
 
         <KpiCards portfolio={portfolio} />
         <SavingsWaterfallChart levers={portfolio.totalLevers} />
         <WorkloadBreakdown results={portfolio.workloads} />
 
-        {/* Bottom viral growth loop CTA */}
-        <div className="rounded-2xl bg-slate-900 text-white p-8 text-center">
-          <h2 className="text-2xl font-bold">How much could your team save?</h2>
+        <div className="rounded-2xl bg-slate-900 text-white p-6 sm:p-8 text-center">
+          <h2 className="text-2xl font-bold">Want to estimate your own workloads?</h2>
           <p className="mt-2 text-sm text-slate-300 max-w-lg mx-auto">
-            Run a free, deterministic cost analysis across OpenAI, Anthropic, Gemini, Mistral,
-            DeepSeek, and Groq in under 2 minutes. No login required.
+            Enter your usage manually or start with an example. No account is needed.
           </p>
           <div className="mt-6">
             <Link href="/analyzer">
@@ -148,7 +156,7 @@ export default async function PublicReportPage({
                 size="lg"
                 className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold"
               >
-                Analyze My AI Costs
+                Open the analyzer
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>

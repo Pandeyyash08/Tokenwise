@@ -76,14 +76,14 @@ export function PlainEnglishIntake({ onExtract }: PlainEnglishIntakeProps) {
             Describe your AI usage in plain English
           </h2>
           <p className="text-sm text-slate-600 mt-0.5">
-            Gemini converts your text into structured workload rows for you to review. No math is
-            ever done by AI.
+            Gemini can draft workload rows for you to review. The calculator, not AI, does the cost
+            math.
           </p>
         </div>
         <button
           type="button"
           onClick={() => setDescription(EXAMPLE_PROMPT)}
-          className="text-xs font-medium text-teal-700 hover:text-teal-800 underline shrink-0 cursor-pointer"
+          className="rounded text-xs font-medium text-teal-800 underline underline-offset-2 hover:text-teal-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/40 shrink-0 cursor-pointer"
         >
           Try example
         </button>
@@ -97,12 +97,12 @@ export function PlainEnglishIntake({ onExtract }: PlainEnglishIntakeProps) {
           onChange={(e) => setDescription(e.target.value)}
           placeholder={EXAMPLE_PROMPT}
           aria-label="Describe your LLM workloads in plain English"
-          className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/20"
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus-visible:border-teal-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/30"
         />
 
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <span className="text-xs text-slate-400">{description.length} / 2000 characters</span>
-          <Button type="submit" disabled={loading}>
+          <span className="text-xs text-slate-600 tabular-nums">{description.length} / 2000 characters</span>
+          <Button type="submit" disabled={loading} aria-busy={loading}>
             {loading ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -118,6 +118,12 @@ export function PlainEnglishIntake({ onExtract }: PlainEnglishIntakeProps) {
         </div>
       </form>
 
+      {loading && (
+        <p role="status" className="mt-3 text-sm text-slate-600">
+          This can take a few seconds. You can still add or edit workloads below.
+        </p>
+      )}
+
       {error && (
         <div
           role="alert"
@@ -129,13 +135,13 @@ export function PlainEnglishIntake({ onExtract }: PlainEnglishIntakeProps) {
       )}
 
       {successMsg && (
-        <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+        <div className="mt-4 rounded-xl border border-teal-200 bg-teal-50/70 px-4 py-3 text-sm text-slate-800">
           <div className="flex items-start gap-2 font-medium">
-            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-emerald-600" />
+            <CheckCircle2 className="h-4 w-4 mt-0.5 shrink-0 text-teal-700" />
             <span>{successMsg}</span>
           </div>
           {questions.length > 0 && (
-            <ul className="mt-2 ml-6 list-disc text-xs text-emerald-800 space-y-1">
+            <ul className="mt-2 ml-6 list-disc text-xs text-slate-700 space-y-1">
               {questions.map((q) => (
                 <li key={q}>{q}</li>
               ))}

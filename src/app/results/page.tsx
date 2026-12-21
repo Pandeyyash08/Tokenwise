@@ -34,24 +34,37 @@ export default function ResultsPage() {
               Edit workloads
             </Link>
             <h1 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight">
-              Your LLM Cost Optimization Report
+              Your cost estimate
             </h1>
             <p className="mt-1 text-slate-600">
-              Deterministic calculation across {workloads.length}{' '}
+              Estimate across <span className="tabular-nums">{workloads.length}</span>{' '}
               {workloads.length === 1 ? 'workload' : 'workloads'}.
             </p>
           </div>
-          <Link href="/analyzer">
-            <Button variant="secondary">Modify Inputs</Button>
-          </Link>
         </div>
 
         {!hydrated ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
-            Calculating your optimization report…
+            Loading your saved draft…
+          </div>
+        ) : workloads.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 sm:p-12 text-center">
+            <h2 className="text-xl font-semibold text-slate-900">No workloads to estimate yet</h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Add a workload or choose an example to see a cost estimate.
+            </p>
+            <Link href="/analyzer" className="mt-5 inline-flex">
+              <Button>Go to the analyzer</Button>
+            </Link>
           </div>
         ) : (
           <>
+            <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-relaxed text-slate-700">
+              <span className="font-semibold text-slate-900">How these numbers work:</span>{' '}
+              The estimate uses fixed calculations with catalog rates and the request and token
+              counts you entered. AI can suggest input values, but it does not guess or calculate
+              costs. Some rates and discounts are illustrative; confirm current provider pricing.
+            </div>
             <KpiCards portfolio={portfolio} />
             <SavingsWaterfallChart levers={portfolio.totalLevers} />
             <SavingsCta

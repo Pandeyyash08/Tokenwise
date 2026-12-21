@@ -13,14 +13,14 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-teal-500/40 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
+    'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-colors duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600/50 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer';
 
   const variants = {
-    primary: 'bg-teal-600 text-white hover:bg-teal-700 shadow-sm hover:shadow',
+    primary: 'bg-teal-700 text-white hover:bg-teal-800 shadow-sm',
     secondary:
-      'bg-white text-slate-800 border border-slate-200 hover:bg-slate-50 hover:border-slate-300 shadow-sm',
-    ghost: 'text-slate-600 hover:text-slate-900 hover:bg-slate-100',
-    danger: 'bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100',
+      'bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 shadow-sm',
+    ghost: 'text-slate-700 hover:text-slate-950 hover:bg-slate-100',
+    danger: 'bg-rose-50 text-rose-800 border border-rose-300 hover:bg-rose-100',
   };
 
   const sizes = {
