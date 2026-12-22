@@ -1,0 +1,62 @@
+[
+  {
+    "label": "High-traffic customer chat",
+    "provider": "openai",
+    "modelId": "openai-gpt-4.1",
+    "monthlyRequests": 2500000,
+    "avgInputTokens": 1400,
+    "avgOutputTokens": 300,
+    "taskType": "chat",
+    "qualityRequirement": "good_enough",
+    "repeatedPrefixPct": 65,
+    "batchablePct": 5
+  },
+  {
+    "label": "Batch document summarization",
+    "provider": "google",
+    "modelId": "google-gemini-flash",
+    "monthlyRequests": 5000000,
+    "avgInputTokens": 2400,
+    "avgOutputTokens": 450,
+    "taskType": "summarization",
+    "qualityRequirement": "cheapest",
+    "repeatedPrefixPct": 25,
+    "batchablePct": 90
+  },
+  {
+    "label": "Enterprise code review agent",
+    "provider": "anthropic",
+    "modelId": "anthropic-claude-sonnet",
+    "monthlyRequests": 180000,
+    "avgInputTokens": 8000,
+    "avgOutputTokens": 1600,
+    "taskType": "code",
+    "qualityRequirement": "good_enough",
+    "repeatedPrefixPct": 45,
+    "batchablePct": 15
+  },
+  {
+    "label": "Large-scale ticket classification",
+    "provider": "mistral",
+    "modelId": "mistral-large",
+    "monthlyRequests": 12000000,
+    "avgInputTokens": 700,
+    "avgOutputTokens": 120,
+    "taskType": "classification",
+    "qualityRequirement": "cheapest",
+    "repeatedPrefixPct": 20,
+    "batchablePct": 95
+  },
+  {
+    "label": "Global RAG assistant",
+    "provider": "deepseek",
+    "modelId": "deepseek-chat",
+    "monthlyRequests": 3500000,
+    "avgInputTokens": 5000,
+    "avgOutputTokens": 700,
+    "taskType": "rag",
+    "qualityRequirement": "good_enough",
+    "repeatedPrefixPct": 70,
+    "batchablePct": 25
+  }
+]

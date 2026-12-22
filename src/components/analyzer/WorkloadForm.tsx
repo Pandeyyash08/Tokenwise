@@ -7,56 +7,16 @@ import { workloadLineSchema } from '@/lib/validation/schemas';
 import { Button } from '@/components/ui/Button';
 import { WorkloadRow } from './WorkloadRow';
 import type { WorkloadLine } from '@/types';
+import highTrafficWorkloads from '@/data/highTrafficWorkloads.json';
 
 const PRESETS: { label: string; workload: WorkloadLine }[] = [
-  {
-    label: 'Support Chatbot',
+  ...highTrafficWorkloads.map((workload, index) => ({
+    label: workload.label,
     workload: {
-      id: 'preset-support-chatbot',
-      label: 'Support Chatbot',
-      provider: 'openai',
-      modelId: 'openai-gpt-4.1',
-      monthlyRequests: 45_000,
-      avgInputTokens: 1_100,
-      avgOutputTokens: 220,
-      taskType: 'chat',
-      qualityRequirement: 'good_enough',
-      repeatedPrefixPct: 55,
-      batchablePct: 0,
-    },
-  },
-  {
-    label: 'Nightly Ticket Summaries',
-    workload: {
-      id: 'preset-nightly-summaries',
-      label: 'Nightly Ticket Summaries',
-      provider: 'google',
-      modelId: 'google-gemini-flash',
-      monthlyRequests: 180_000,
-      avgInputTokens: 900,
-      avgOutputTokens: 180,
-      taskType: 'summarization',
-      qualityRequirement: 'cheapest',
-      repeatedPrefixPct: 10,
-      batchablePct: 85,
-    },
-  },
-  {
-    label: 'Code Review Agent',
-    workload: {
-      id: 'preset-code-review-agent',
-      label: 'Code Review Agent',
-      provider: 'anthropic',
-      modelId: 'anthropic-claude-sonnet',
-      monthlyRequests: 8_000,
-      avgInputTokens: 6_000,
-      avgOutputTokens: 1_200,
-      taskType: 'code',
-      qualityRequirement: 'good_enough',
-      repeatedPrefixPct: 35,
-      batchablePct: 10,
-    },
-  },
+      ...workload,
+      id: `high-traffic-preset-${index + 1}`,
+    } as WorkloadLine,
+  })),
 ];
 
 interface WorkloadFormProps {

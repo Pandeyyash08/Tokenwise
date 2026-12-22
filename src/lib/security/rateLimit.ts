@@ -1,16 +1,28 @@
 /**
- * Lightweight in-memory rate limiter & daily spend guard for single-instance/MVP use.
- * For multi-instance production at 10,000+ reports/day, back these with Supabase or Upstash Redis
- * (documented in ARCHITECTURE.md).
+ * Simple in-memory limiter for the single-instance MVP.
+ * Use shared Redis or Supabase storage for many app instances.
  */
 
 const ipBuckets = new Map<string, number[]>();
 
-const WINDOW_MS = 60_000; // 1 minute
+const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 10;
+let lastCleanup = Date.now();
+
+function cleanupExpiredBuckets(now: number) {
+  if (now - lastCleanup < WINDOW_MS) return;
+  lastCleanup = now;
+
+  for (const [ip, timestamps] of ipBuckets) {
+    if (timestamps.every((timestamp) => now - timestamp >= WINDOW_MS)) {
+      ipBuckets.delete(ip);
+    }
+  }
+}
 
 export function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
   const now = Date.now();
+  cleanupExpiredBuckets(now);
   const timestamps = (ipBuckets.get(ip) ?? []).filter((ts) => now - ts < WINDOW_MS);
 
   if (timestamps.length >= MAX_REQUESTS_PER_WINDOW) {
@@ -25,7 +37,7 @@ export function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: n
   return { allowed: true, retryAfterSec: 0 };
 }
 
-// Daily Gemini spend cap guard ($5/day default)
+// Gemini ka daily budget
 let trackedDate = new Date().toISOString().slice(0, 10);
 let trackedSpendUsd = 0;
 

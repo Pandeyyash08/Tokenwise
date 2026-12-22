@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Recompute deterministically on the server so stored reports cannot be tampered with
+    // Server par calculation dobara karo, taaki saved values badli na ja saken
     const portfolio = calculatePortfolio(parsed.data.workloads);
     const reportId = `tw_${nanoid(10)}`;
 

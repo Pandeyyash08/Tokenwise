@@ -5,7 +5,7 @@ import { parseWorkloadWithGemini } from '@/lib/ai/gemini';
 
 export async function POST(req: NextRequest) {
   try {
-    // 1. Per-IP Rate Limit
+    // IP ke hisab se request limit
     const ip =
       req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
       req.headers.get('x-real-ip') ||
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. Hard daily $5 LLM spend cap check
+    // Daily Gemini budget check
     if (!canSpendGemini()) {
       return NextResponse.json(
         {
@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Validate request body
+    // Request data validate karo
     const body = await req.json().catch(() => null);
     const parsedInput = aiIntakeRequestSchema.safeParse(body);
     if (!parsedInput.success) {
@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Call Gemini + validate structured JSON with Zod
+    // Gemini call karo aur output Zod se check karo
     const result = await parseWorkloadWithGemini(parsedInput.data.description);
     return NextResponse.json(result, { status: 200 });
   } catch (err) {

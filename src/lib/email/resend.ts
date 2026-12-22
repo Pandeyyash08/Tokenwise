@@ -17,7 +17,7 @@ export async function sendReportEmail({
   const from = process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev';
 
   if (!apiKey) {
-    // Do not fail the whole lead save if Resend isn't configured yet in local dev
+    // Resend na ho to lead save fail mat karo
     return { sent: false, reason: 'RESEND_API_KEY is not configured.' };
   }
 

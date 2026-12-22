@@ -27,15 +27,15 @@ export interface ModelPricing {
   providerLabel: string;
   name: string;
   tier: QualityTier;
-  /** USD per 1M input tokens */
+  /** Input ke 1 million tokens ka USD price */
   inputPerMillion: number;
-  /** USD per 1M output tokens */
+  /** Output ke 1 million tokens ka USD price */
   outputPerMillion: number;
-  /** USD per 1M cached input read tokens (null if unsupported) */
+  /** Cached input ke 1 million tokens ka price */
   cachedInputPerMillion: number | null;
-  /** Discount fraction for batch API (e.g. 0.5 = 50% off; null if unsupported) */
+  /** Batch API discount, jaise 0.5 matlab 50% */
   batchDiscount: number | null;
-  /** Task types this model is suitable for at its tier */
+  /** Is tier par model ke liye suitable tasks */
   supportedTasks: TaskType[];
   sourceUrl: string;
   lastVerified: string;
@@ -53,11 +53,11 @@ export interface WorkloadLine {
   avgOutputTokens: number;
   taskType: TaskType;
   qualityRequirement: QualityRequirement;
-  /** 0 to 100 */
+  /** 0 se 100 ke beech */
   repeatedPrefixPct: number;
-  /** 0 to 100 */
+  /** 0 se 100 ke beech */
   batchablePct: number;
-  /** Fields inferred by AI intake (for UI confirmation badges) */
+  /** AI ne jo fields guess ki hain */
   inferredFields?: string[];
 }
 

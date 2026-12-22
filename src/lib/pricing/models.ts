@@ -10,13 +10,12 @@ export const PROVIDERS: { id: ProviderId; label: string }[] = [
 ];
 
 /**
- * Centralized model pricing catalog.
- * IMPORTANT: Prices marked `isIllustrative: true` are representative starting values
- * for the MVP structure — verify every figure against its official source URL and
- * update `lastVerified` before final submission in PRICING_SOURCES.md.
+ * Saare model prices ek hi jagah rakhe hain.
+ * `isIllustrative: true` wale prices sample hain; live hone se pehle
+ * official source se verify aur `lastVerified` update karo.
  */
 export const MODEL_CATALOG: ModelPricing[] = [
-  // --- OpenAI ---
+  // OpenAI models
   {
     id: 'openai-gpt-4.1',
     provider: 'openai',
@@ -66,7 +65,7 @@ export const MODEL_CATALOG: ModelPricing[] = [
     tierNote: 'Lowest-cost OpenAI tier for high-volume classification and extraction.',
   },
 
-  // --- Anthropic ---
+  // Anthropic models
   {
     id: 'anthropic-claude-opus',
     provider: 'anthropic',
@@ -116,7 +115,7 @@ export const MODEL_CATALOG: ModelPricing[] = [
     tierNote: 'Fast, low-cost Anthropic model for tagging and lightweight chat.',
   },
 
-  // --- Google Gemini ---
+  // Google Gemini models
   {
     id: 'google-gemini-pro',
     provider: 'google',
@@ -166,7 +165,7 @@ export const MODEL_CATALOG: ModelPricing[] = [
     tierNote: 'Ultra-low-cost Gemini tier for classification and summarization.',
   },
 
-  // --- Mistral ---
+  // Mistral models
   {
     id: 'mistral-large',
     provider: 'mistral',
@@ -216,7 +215,7 @@ export const MODEL_CATALOG: ModelPricing[] = [
     tierNote: 'Compact Mistral model ideal for fast extraction and tagging.',
   },
 
-  // --- DeepSeek ---
+  // DeepSeek models
   {
     id: 'deepseek-reasoner',
     provider: 'deepseek',
@@ -250,7 +249,7 @@ export const MODEL_CATALOG: ModelPricing[] = [
     tierNote: 'Cost-effective general-purpose model with automatic context caching.',
   },
 
-  // --- Groq (Open-weight Llama) ---
+  // Groq open-weight Llama models
   {
     id: 'groq-llama-70b',
     provider: 'groq',

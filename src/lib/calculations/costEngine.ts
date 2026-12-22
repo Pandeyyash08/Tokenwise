@@ -10,12 +10,11 @@ import type {
   WorkloadResult,
 } from '@/types';
 
-/** Documented flat assumed discount for Meterline committed capacity */
+/** Committed capacity ka fixed discount */
 export const COMMITTED_CAPACITY_DISCOUNT = 0.2;
 
 /**
- * Documented smart-routing split (% of remaining traffic routed to a small model)
- * only applied when a workload stays on a frontier/mid model.
+ * Frontier/mid workload ka kitna traffic small model par route karna hai.
  */
 export const ROUTING_SPLIT_BY_TASK: Record<TaskType, number> = {
   chat: 0.4,
@@ -30,14 +29,14 @@ function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
 
-/** Allowed quality tiers based on the user's requirement */
+/** User requirement ke hisab se quality tiers */
 function getEligibleTiers(requirement: QualityRequirement): QualityTier[] {
   if (requirement === 'frontier') return ['frontier'];
   if (requirement === 'good_enough') return ['frontier', 'mid'];
   return ['frontier', 'mid', 'small'];
 }
 
-/** Base monthly cost without caching, batching, routing, or committed capacity */
+/** Caching, batching aur routing ke bina monthly cost */
 export function calculateBaseMonthlyCost(
   model: ModelPricing,
   monthlyRequests: number,
@@ -49,7 +48,7 @@ export function calculateBaseMonthlyCost(
   return inputCost + outputCost;
 }
 
-/** Pick the cheapest small model suitable for routing */
+/** Routing ke liye sabse sasta suitable small model */
 function getRoutingTargetModel(taskType: TaskType): ModelPricing | undefined {
   const smallModels = MODEL_CATALOG.filter(
     (m) => m.tier === 'small' && m.supportedTasks.includes(taskType)
@@ -65,14 +64,9 @@ function getRoutingTargetModel(taskType: TaskType): ModelPricing | undefined {
 }
 
 /**
- * Deterministic sequential cost optimization for a single workload line.
- * Order (prevents double-counting):
- *   1. Current baseline monthly cost
- *   2. Model downgrade (cheapest eligible model meeting task + quality tier)
- *   3. Prompt caching (on the SELECTED model, using its actual cache-read price)
- *   4. Batch pricing (only on batchable share of the SELECTED model's remaining cost)
- *   5. Smart routing (only on non-batchable remaining share if still on frontier/mid)
- *   6. Committed capacity (flat 20% off remaining eligible spend)
+ * Ek workload ke liye savings step by step lagao.
+ * 1. Current cost, 2. cheaper model, 3. caching, 4. batch, 5. routing,
+ * 6. committed capacity. Har discount pichli remaining cost par lagta hai.
  */
 export function calculateWorkload(workload: WorkloadLine): WorkloadResult {
   const currentModel = getModelById(workload.modelId) ?? MODEL_CATALOG[0];
@@ -83,13 +77,13 @@ export function calculateWorkload(workload: WorkloadLine): WorkloadResult {
     workload.avgOutputTokens
   );
 
-  // Eligible models for this task & quality requirement
+  // Task aur quality ke suitable models
   const eligibleTiers = getEligibleTiers(workload.qualityRequirement);
   const eligibleModels = MODEL_CATALOG.filter(
     (m) => eligibleTiers.includes(m.tier) && m.supportedTasks.includes(workload.taskType)
   );
 
-  // Rank eligible models by base monthly cost
+  // Models ko monthly cost ke hisab se sort karo
   const rankedModels = (eligibleModels.length > 0 ? eligibleModels : [currentModel])
     .map((model) => ({
       model,
@@ -102,7 +96,7 @@ export function calculateWorkload(workload: WorkloadLine): WorkloadResult {
     }))
     .sort((a, b) => a.cost - b.cost);
 
-  // Step 2: Model Downgrade
+  // 2: Cheaper model check
   const bestCandidate = rankedModels[0];
   const recommendedModel = bestCandidate.cost < currentMonthlyCost ? bestCandidate.model : currentModel;
   const recommendedBaseCost =
@@ -110,7 +104,7 @@ export function calculateWorkload(workload: WorkloadLine): WorkloadResult {
   const downgradeSavings = Math.max(0, currentMonthlyCost - recommendedBaseCost);
   let remainingCost = recommendedBaseCost;
 
-  // Step 3: Prompt Caching (on recommendedModel only)
+  // 3: Recommended model par prompt caching
   let cachingSavings = 0;
   const prefixFraction = Math.min(100, Math.max(0, workload.repeatedPrefixPct)) / 100;
   if (
@@ -126,12 +120,12 @@ export function calculateWorkload(workload: WorkloadLine): WorkloadResult {
         (recommendedModel.inputPerMillion - recommendedModel.cachedInputPerMillion)) /
       1_000_000;
     cachingSavings = Math.min(remainingCost, Math.max(0, cachedDeltaPerReq * workload.monthlyRequests));
-    // Guard against floating point quirks
+    // Floating point edge case se bachao
     if (inputCostPerReq === 0) cachingSavings = 0;
     remainingCost -= cachingSavings;
   }
 
-  // Step 4: Batch Pricing (applied only to batchable share of remaining cost)
+  // 4: Batch discount sirf batchable part par
   let batchSavings = 0;
   const batchFraction = Math.min(100, Math.max(0, workload.batchablePct)) / 100;
   if (batchFraction > 0 && recommendedModel.batchDiscount && recommendedModel.batchDiscount > 0) {
@@ -139,7 +133,7 @@ export function calculateWorkload(workload: WorkloadLine): WorkloadResult {
     remainingCost -= batchSavings;
   }
 
-  // Step 5: Smart Routing (only on non-batchable remaining share if not already small tier)
+  // 5: Frontier/mid model ko small model par route karo
   let routingSavings = 0;
   let routingAssumedSplitPct = 0;
   const nonBatchFraction = 1 - batchFraction;
@@ -162,7 +156,7 @@ export function calculateWorkload(workload: WorkloadLine): WorkloadResult {
     }
   }
 
-  // Step 6: Committed Capacity (flat 20% off remaining spend)
+  // 6: Remaining spend par committed capacity discount
   const committedCapacitySavings = remainingCost * COMMITTED_CAPACITY_DISCOUNT;
   remainingCost -= committedCapacitySavings;
 
@@ -171,7 +165,7 @@ export function calculateWorkload(workload: WorkloadLine): WorkloadResult {
   const savingsPercentage =
     currentMonthlyCost > 0 ? (monthlySavings / currentMonthlyCost) * 100 : 0;
 
-  // Top 3 model alternatives (excluding current if possible, always sorted by cheapest)
+  // Top 3 cheaper model options
   const topAlternatives: ModelAlternative[] = rankedModels.slice(0, 3).map(({ model, cost }) => ({
     model,
     estimatedMonthlyCost: round2(cost),

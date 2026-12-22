@@ -48,7 +48,7 @@ export async function parseWorkloadWithGemini(description: string): Promise<Inta
 
   const ai = new GoogleGenAI({ apiKey });
 
-  // Timeout guard (15 seconds)
+  // 15 second timeout
   const timeoutPromise = new Promise<never>((_, reject) =>
     setTimeout(() => reject(new Error('AI intake request timed out after 15 seconds.')), 15_000)
   );
@@ -66,7 +66,7 @@ export async function parseWorkloadWithGemini(description: string): Promise<Inta
   const response = await Promise.race([callPromise, timeoutPromise]);
   const text = response.text?.trim();
 
-  // Conservative spend estimate (~$0.002 per intake call) to enforce daily $5 cap
+  // Daily $5 limit ke liye rough call cost
   recordGeminiSpend(0.002);
 
   if (!text) {
@@ -75,7 +75,7 @@ export async function parseWorkloadWithGemini(description: string): Promise<Inta
 
   let parsedJson: unknown;
   try {
-    // Strip markdown code fences if the model ever wraps JSON
+    // Model ne markdown fence diya ho to hatao
     const cleaned = text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
     parsedJson = JSON.parse(cleaned);
   } catch {

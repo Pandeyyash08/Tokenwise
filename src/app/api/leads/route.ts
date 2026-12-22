@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     const { reportId, email, companyName, jobRole, spendBand, wantPriceAlerts } = parsed.data;
     const supabase = getSupabaseAdmin();
 
-    // Verify report exists and grab savings figures for the email
+    // Report confirm karo aur email ke liye savings lo
     const { data: report, error: reportError } = await supabase
       .from('reports')
       .select('id, total_monthly_savings, total_annual_savings')
@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Report not found.' }, { status: 404 });
     }
 
-    // Store private lead record (never exposed on public /report/[id])
+    // Lead private rakho, public report par mat dikhana
     const { error: insertError } = await supabase.from('leads').insert({
       report_id: reportId,
       email,

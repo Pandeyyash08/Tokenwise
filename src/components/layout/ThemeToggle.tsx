@@ -30,7 +30,7 @@ export function ThemeToggle() {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
     } catch {
-      // The selected theme still applies for this page view if storage is unavailable.
+      // Storage fail ho to abhi page par theme active rakho
     }
     window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
   };

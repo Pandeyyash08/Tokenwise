@@ -24,8 +24,8 @@ const baseWorkload: WorkloadLine = {
 describe('costEngine', () => {
   it('1. calculates base monthly cost accurately from per-million pricing', () => {
     const gpt41 = getModelById('openai-gpt-4.1')!;
-    // 100k * 1000 = 100M input tokens ($2/M = $200)
-    // 100k * 500 = 50M output tokens ($8/M = $400)
+    // 100k request * 1000 input tokens = 100M input
+    // 100k request * 500 output tokens = 50M output
     const cost = calculateBaseMonthlyCost(gpt41, 100_000, 1_000, 500);
     expect(cost).toBeCloseTo(600, 2);
   });
@@ -39,7 +39,7 @@ describe('costEngine', () => {
       result.levers.routing +
       result.levers.committedCapacity;
 
-    // Total savings must match the sum of individual sequential levers within rounding tolerance
+    // Total savings har lever ki savings ke saath match honi chahiye
     expect(result.monthlySavings).toBeCloseTo(sumOfLevers, 1);
     expect(result.optimizedMonthlyCost).toBeGreaterThanOrEqual(0);
     expect(result.optimizedMonthlyCost).toBeCloseTo(

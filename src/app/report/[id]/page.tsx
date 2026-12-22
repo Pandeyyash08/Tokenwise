@@ -12,7 +12,7 @@ import { CopyReportLinkButton } from '@/components/dashboard/CopyReportLinkButto
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 import type { PortfolioResult } from '@/types';
 
-//export const dynamic = 'force-dynamic';
+// Cache behavior yahan customize ho sakta hai
 export const instant = false;
 
 interface ReportRow {
@@ -29,7 +29,7 @@ interface ReportRow {
 async function fetchPublicReport(id: string): Promise<ReportRow | null> {
   try {
     const supabase = getSupabaseAdmin();
-    // Explicitly select ONLY public columns — never touch leads, emails, or company names
+    // Sirf public report columns lo
     const { data, error } = await supabase
       .from('reports')
       .select(

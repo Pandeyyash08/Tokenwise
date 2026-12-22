@@ -3,28 +3,20 @@
 import { useEffect, useState } from 'react';
 import { nanoid } from 'nanoid';
 import type { WorkloadLine } from '@/types';
+import highTrafficWorkloads from '@/data/highTrafficWorkloads.json';
 
 const STORAGE_KEY = 'tokenwise_workloads_v1';
 
 const DEFAULT_WORKLOAD: WorkloadLine = {
-  id: 'default-1',
-  label: 'Customer Support Chat',
-  provider: 'openai',
-  modelId: 'openai-gpt-4.1',
-  monthlyRequests: 50_000,
-  avgInputTokens: 1_200,
-  avgOutputTokens: 350,
-  taskType: 'chat',
-  qualityRequirement: 'good_enough',
-  repeatedPrefixPct: 40,
-  batchablePct: 0,
-};
+  ...highTrafficWorkloads[0],
+  id: 'high-traffic-default',
+} as WorkloadLine;
 
 export function useWorkloads() {
   const [workloads, setWorkloads] = useState<WorkloadLine[]>([DEFAULT_WORKLOAD]);
   const [hydrated, setHydrated] = useState(false);
 
-  // Load from localStorage once on mount
+  // Saved draft ek baar load karo
   useEffect(() => {
     queueMicrotask(() => {
       try {
@@ -36,20 +28,20 @@ export function useWorkloads() {
           }
         }
       } catch {
-        // Ignore corrupt localStorage and keep default
+        // Kharab saved data ho to default use karo
       } finally {
         setHydrated(true);
       }
     });
   }, []);
 
-  // Persist to localStorage on every change after hydration
+  // Draft load hone ke baad har change browser me save karo
   useEffect(() => {
     if (!hydrated) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(workloads));
     } catch {
-      // Ignore storage quota errors
+      // Storage quota full ho to app chalti rehni chahiye
     }
   }, [workloads, hydrated]);
 

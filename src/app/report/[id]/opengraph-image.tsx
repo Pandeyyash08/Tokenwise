@@ -1,8 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { getSupabaseAdmin } from '@/lib/supabase/server';
 
-// This is a server component, so we can use the nodejs runtime
-//export const runtime = 'nodejs';
+// Server component ke liye Node runtime
 export const alt = 'TokenWise LLM Cost Optimization Report';
 export const size = {
   width: 1200,
@@ -45,7 +44,7 @@ export default async function Image({
       savingsPct = Number(data.savings_percentage);
     }
   } catch {
-    // Fallback to generic TokenWise card if DB is unreachable
+    // Database fail ho to generic card dikhao
   }
 
   return new ImageResponse(

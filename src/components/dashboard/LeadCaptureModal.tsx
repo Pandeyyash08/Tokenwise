@@ -39,7 +39,7 @@ export function LeadCaptureModal({
     setLoading(true);
 
     try {
-      // 1. Save sanitized public report
+      // 1. Public report save karo
       const reportRes = await fetch('/api/reports', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -50,7 +50,7 @@ export function LeadCaptureModal({
         throw new Error(reportData.error || 'Could not save report.');
       }
 
-      // 2. Save private lead & trigger Resend email
+      // 2. Lead private save karo aur email bhejo
       const leadRes = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
